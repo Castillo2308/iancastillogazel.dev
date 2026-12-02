@@ -51,22 +51,37 @@ export function Contact({ c }: { c: ContactContent }) {
       return;
     }
 
+    // Honeypot: los bots rellenan el campo oculto; se simula el envío sin mandar nada.
+    if (data.company?.trim()) {
+      setStatus("sent");
+      form.reset();
+      return;
+    }
+
     setStatus("sending");
     try {
-      const res = await fetch("/api/contact", {
+      // FormSubmit recibe el mensaje desde el navegador del visitante y lo reenvía al correo.
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(profile.email)}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, lang: c.lang }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: data.name.trim(),
+          email: data.email.trim(),
+          message: data.message.trim(),
+          _subject: `${t.mailSubject}: ${data.name.trim()}`,
+          _replyto: data.email.trim(),
+          _template: "table",
+          _captcha: "false",
+        }),
       });
-      if (res.ok) {
+      const j = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+      if (res.ok && String(j.success) === "true") {
         setStatus("sent");
         form.reset();
         return;
       }
-      const j = (await res.json().catch(() => ({}))) as { error?: string; fallback?: boolean };
-      if (j.fallback) return openMail(data);
-      setError(j.error ?? t.errSend);
-      setStatus("error");
+      // Sin entrega confirmada: se abre la app de correo con el mensaje listo para no perderlo.
+      openMail(data);
     } catch {
       setError(t.errNetwork);
       setStatus("error");

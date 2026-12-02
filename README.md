@@ -28,9 +28,13 @@ Los logotipos de tecnologías y su color de marca están en `src/components/icon
 
 | Variable | Uso |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | **Obligatoria al publicar.** URL pública (canonical, Open Graph, sitemap, robots, JSON-LD). En Vercel se usa el dominio de producción si no está definida |
-| `RESEND_API_KEY` | Activa el envío del formulario por [Resend](https://resend.com). Sin ella, el formulario abre la app de correo del visitante con el mensaje listo |
-| `CONTACT_TO` / `CONTACT_FROM` | Opcionales: destinatario y remitente verificado en Resend |
+| `NEXT_PUBLIC_SITE_URL` | Opcional: URL pública (canonical, Open Graph, sitemap, robots, JSON-LD). En Vercel se usa el dominio de producción si no está definida |
+
+## Formulario de contacto
+
+El formulario envía desde el navegador a [FormSubmit](https://formsubmit.co), que reenvía cada mensaje a
+`iancastillogazel@gmail.com` (definido en `src/content/shared.ts`). Si cambias el correo, FormSubmit enviará
+un nuevo correo de activación a la dirección nueva. Si un envío falla, se abre la app de correo del visitante.
 
 ## SEO incluido
 
