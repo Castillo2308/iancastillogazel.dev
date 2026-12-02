@@ -276,7 +276,7 @@ export const en: Content = {
     languagesTitle: "Languages",
     languages: [
       { name: "Spanish", level: "Native", value: 6 },
-      { name: "English", level: "B2", detail: "Upper-Intermediate", value: 4 },
+      { name: "English", level: "B2", detail: "Upper-Intermediate", value: 5.5 },
     ],
   },
   skills: {

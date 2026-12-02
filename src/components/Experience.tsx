@@ -2,7 +2,7 @@ import { GraduationCap, Languages } from "lucide-react";
 import type { Content } from "@/content";
 import { Reveal, SectionHeading } from "./Reveal";
 
-const CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"];
+const BARS = [0, 1, 2, 3, 4, 5];
 
 export function Experience({ c }: { c: Content }) {
   const e = c.experience;
@@ -107,13 +107,18 @@ export function Experience({ c }: { c: Content }) {
                         {l.detail && ` · ${l.detail}`}
                       </p>
                     </div>
-                    <span className="flex items-center gap-1" aria-hidden title={CEFR.slice(0, l.value).join(" ")}>
-                      {CEFR.map((lvl, i) => (
-                        <span
-                          key={lvl}
-                          className={`h-1.5 w-4 rounded-full ${i < l.value ? "bg-accent-bright" : "bg-line-strong"}`}
-                        />
-                      ))}
+                    <span className="flex items-center gap-1" aria-hidden>
+                      {BARS.map((i) => {
+                        // Cada barra se llena según el valor; admite medias barras (p. ej. 5.5).
+                        const fill = Math.max(0, Math.min(1, l.value - i));
+                        return (
+                          <span key={i} className="relative h-1.5 w-4 overflow-hidden rounded-full bg-line-strong">
+                            {fill > 0 && (
+                              <span className="absolute inset-y-0 left-0 rounded-full bg-accent-bright" style={{ width: `${fill * 100}%` }} />
+                            )}
+                          </span>
+                        );
+                      })}
                     </span>
                   </li>
                 ))}
