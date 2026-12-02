@@ -76,7 +76,7 @@ body {
   color: var(--accent-ink);
 }
 section[id] {
-  scroll-margin-top: 72px;
+  scroll-margin-top: 84px;
 }
 :focus-visible {
   outline: 2px solid var(--accent-bright);
@@ -215,30 +215,6 @@ html.lenis body {
   background: linear-gradient(to top, rgb(8 13 24 / 0.55), transparent 22%);
 }
 
-/* ---------- Brand icons ---------- */
-/* Neutral at rest; each logo takes its official color when its own trigger is hovered. */
-.brand {
-  transition: color 220ms ease;
-}
-.brand-dual {
-  opacity: 0;
-  transition: opacity 220ms ease;
-}
-.brand-trigger:focus-visible .brand {
-  color: var(--brand);
-}
-.brand-trigger:focus-visible .brand-dual {
-  opacity: 1;
-}
-@media (hover: hover) and (pointer: fine) {
-  .brand-trigger:hover .brand {
-    color: var(--brand);
-  }
-  .brand-trigger:hover .brand-dual {
-    opacity: 1;
-  }
-}
-
 /* Tooltip shown above a .brand-trigger */
 .tip {
   position: absolute;
@@ -291,8 +267,7 @@ html.lenis body {
 }
 @keyframes hero-photo-in {
   from {
-    clip-path: inset(0 0 38% 0);
-    opacity: 0.001;
+    clip-path: inset(0 0 30% 0);
   }
 }
 .hero-in {
@@ -315,4 +290,33 @@ html.lenis body {
 /* Las secciones reciben foco al navegar (para lectores de pantalla) sin mostrar contorno. */
 section[tabindex="-1"]:focus {
   outline: none;
+}
+
+/* ---------- Cambio de idioma: fundido del contenido ---------- */
+main,
+footer {
+  transition:
+    opacity 220ms ease,
+    transform 220ms var(--ease-out),
+    filter 220ms ease;
+}
+html.lang-out main,
+html.lang-out footer {
+  opacity: 0;
+  transform: translateY(6px);
+  filter: blur(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.lang-out main,
+  html.lang-out footer {
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Capa sutil de ruido/luz en secciones alternas */
+.section-surface {
+  background:
+    radial-gradient(1200px 400px at 85% 0%, rgb(56 189 248 / 0.05), transparent 60%),
+    color-mix(in srgb, var(--surface) 45%, transparent);
 }

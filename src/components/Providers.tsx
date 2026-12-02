@@ -15,7 +15,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     const lenis = new Lenis({
       duration: 1.1,
       easing: (t) => 1 - Math.pow(1 - t, 4),
-      anchors: { offset: -64 },
+      anchors: { offset: -84 },
       autoRaf: true,
     });
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
@@ -26,7 +26,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user" transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}>
+    <MotionConfig reducedMotion="never" transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}>
       {children}
     </MotionConfig>
   );
@@ -37,9 +37,9 @@ export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
   const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
-  if (lenis) lenis.scrollTo(el, { offset: id === "inicio" ? 0 : -64 });
+  if (lenis) lenis.scrollTo(el, { offset: id === "home" ? 0 : -84 });
   else el.scrollIntoView({ behavior: "auto", block: "start" });
-  history.replaceState(null, "", id === "inicio" ? location.pathname : `#${id}`);
+  history.replaceState(null, "", id === "home" ? location.pathname : `#${id}`);
   // Lleva el foco a la sección para que el teclado y los lectores de pantalla continúen desde ahí.
   if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
   el.focus({ preventScroll: true });

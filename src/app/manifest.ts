@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/data/site";
+import { es, profile as site } from "@/content";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} · ${site.role}`,
+    name: `${site.name} · ${es.role}`,
     short_name: "Ian Castillo",
-    description: site.seoDescription,
+    description: es.meta.description,
     lang: "es",
     start_url: "/",
     display: "standalone",

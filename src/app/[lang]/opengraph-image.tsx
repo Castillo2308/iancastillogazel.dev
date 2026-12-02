@@ -1,9 +1,10 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { site } from "@/data/site";
+import { getContent, profile } from "@/content";
+import { isLang, locales } from "@/i18n";
 
-export const alt = `${site.name}, ${site.role} en Costa Rica`;
+export const alt = "Ian Castillo Gazel, Full Stack Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -20,7 +21,13 @@ async function loadFont(weight: number): Promise<ArrayBuffer | null> {
   }
 }
 
-export default async function OpengraphImage() {
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export default async function OpengraphImage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  const c = getContent(isLang(lang) ? lang : "es");
   const [bold, medium] = await Promise.all([loadFont(800), loadFont(500)]);
   const fonts = [
     ...(bold ? [{ name: "Inter Tight", data: bold, weight: 800 as const, style: "normal" as const }] : []),
@@ -56,13 +63,13 @@ export default async function OpengraphImage() {
             <div style={{ display: "flex" }}>IC</div>
           </div>
           <div style={{ display: "flex", marginTop: 36, fontSize: 66, fontWeight: 800, color: "#F8FAFC", letterSpacing: -2, lineHeight: 1 }}>
-            {site.name}
+            {profile.name}
           </div>
           <div style={{ display: "flex", marginTop: 10, fontSize: 50, fontWeight: 800, color: "#38BDF8", letterSpacing: -1.5 }}>
-            {site.role}
+            {c.role}
           </div>
           <div style={{ display: "flex", marginTop: 30, fontSize: 25, fontWeight: 500, color: "#94A3B8", lineHeight: 1.4 }}>
-            {site.specialties.join(" · ")}
+            {c.specialties.join(" · ")}
           </div>
         </div>
       </div>
