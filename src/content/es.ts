@@ -171,7 +171,7 @@ export const es: Content = {
   projects: {
     label: "Proyectos",
     title: "Proyectos seleccionados",
-    intro: "Sitios y aplicaciones que diseñé y desarrollé: turismo, producción audiovisual y una plataforma de seguridad ciudadana.",
+    intro: "Sitios y aplicaciones que diseñé y desarrollé: turismo, producción audiovisual, servicios para el hogar y una plataforma de seguridad ciudadana.",
     view: "Ver proyecto",
     demo: "Ver demo",
     repo: "Código",
@@ -308,6 +308,33 @@ export const es: Content = {
             "Landing pages con 95–98 en PageSpeed móvil y 100 en escritorio.",
             "La categoría de publicidad del portafolio pasó de 87 a 95 en PageSpeed móvil.",
             "SEO, accesibilidad y buenas prácticas en 100 en las landing pages.",
+          ],
+        },
+      },
+      everpure: {
+        client: "Proyecto freelance · Estados Unidos",
+        category: "Limpieza residencial premium · Sitio web",
+        description:
+          "Sitio web de EverPure Home Services, una empresa de limpieza residencial premium en Estados Unidos. Presenta sus servicios con una página para cada uno, una calculadora de precios, la empresa y el contacto, con una estética elegante pensada para hogares de alto nivel.",
+        highlights: [
+          "Mi primer proyecto freelance, desde el dominio hasta producción",
+          "Disponible en siete idiomas: inglés, español, francés, alemán, italiano, portugués e hindi",
+          "Calculadora de precios con las tarifas centralizadas en un solo archivo",
+        ],
+        imageAlt: "Portada de EverPure Home Services con el titular «A Cleaner Home. A More Beautiful Life.» sobre una sala iluminada",
+        caseStudy: {
+          challenge:
+            "El cliente tenía un sitio generado con IA y quería uno elegante y confiable para clientes de alto nivel, sin perder la estructura ni la identidad de marca que ya le gustaban.",
+          role: "Diseño, desarrollo y puesta en producción como freelance: dominio, sitio y despliegue.",
+          decisions: [
+            "Aplicación en React 19, TypeScript y Vite con React Router: inicio, servicios con una página para cada uno, calculadora de precios, la empresa y contacto.",
+            "Marca respetada (azul marino, dorado y crema con Playfair Display y DM Sans) y textos separados por idioma para traducir sin tocar los componentes.",
+            "Despliegue en Cloudflare Pages con publicación automática desde GitHub, dominio propio y reglas para que cada ruta abra directamente.",
+          ],
+          results: [
+            "Sitio en producción en everpurehomeservices.com.",
+            "Siete idiomas disponibles desde el selector del sitio.",
+            "Cada cambio en GitHub se publica solo.",
           ],
         },
       },

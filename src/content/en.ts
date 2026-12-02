@@ -170,7 +170,7 @@ export const en: Content = {
   projects: {
     label: "Projects",
     title: "Selected projects",
-    intro: "Websites and applications I designed and built: tourism, video production and a civic safety platform.",
+    intro: "Websites and applications I designed and built: tourism, video production, home services and a civic safety platform.",
     view: "View project",
     demo: "Live demo",
     repo: "Code",
@@ -307,6 +307,33 @@ export const en: Content = {
             "Landing pages scoring 95–98 on mobile PageSpeed and 100 on desktop.",
             "The portfolio's advertising category went from 87 to 95 on mobile PageSpeed.",
             "SEO, accessibility and best practices at 100 on the landing pages.",
+          ],
+        },
+      },
+      everpure: {
+        client: "Freelance project · United States",
+        category: "Premium home cleaning · Website",
+        description:
+          "The website of EverPure Home Services, a premium residential cleaning company in the United States. It presents its services with a page for each one, a pricing calculator, the company and contact details, with an elegant look designed for high-end homes.",
+        highlights: [
+          "My first freelance project, from the domain to production",
+          "Available in seven languages: English, Spanish, French, German, Italian, Portuguese and Hindi",
+          "Pricing calculator with all rates kept in a single file",
+        ],
+        imageAlt: "EverPure Home Services home page with the headline “A Cleaner Home. A More Beautiful Life.” over a bright living room",
+        caseStudy: {
+          challenge:
+            "The client had an AI-generated site and wanted an elegant, trustworthy one for high-end customers, without losing the structure and brand identity they already liked.",
+          role: "Design, development and launch as a freelancer: domain, site and deployment.",
+          decisions: [
+            "A React 19, TypeScript and Vite app with React Router: home, services with a page for each one, pricing calculator, about and contact.",
+            "The brand kept intact (navy, gold and cream with Playfair Display and DM Sans), with copy separated by language so it can be translated without touching components.",
+            "Deployed on Cloudflare Pages with automatic publishing from GitHub, a custom domain and rules so every route opens directly.",
+          ],
+          results: [
+            "Site live at everpurehomeservices.com.",
+            "Seven languages available from the site's language selector.",
+            "Every change pushed to GitHub goes live automatically.",
           ],
         },
       },

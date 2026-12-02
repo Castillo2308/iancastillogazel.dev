@@ -58,6 +58,13 @@ export const projectBase = [
     image: "/projects/cucumelo-films-productora-audiovisual.webp",
     tech: ["WordPress", "PHP", "MySQL", "SiteOrigin", "JavaScript", "CSS", "Yoast SEO"],
   },
+  {
+    slug: "everpure",
+    name: "EverPure Home Services",
+    url: "https://everpurehomeservices.com/",
+    image: "/projects/everpure-home-services-limpieza-residencial.webp",
+    tech: ["React", "TypeScript", "Vite", "React Router", "Cloudflare Pages"],
+  },
 ] as const;
 
 export type ProjectSlug = (typeof projectBase)[number]["slug"];
