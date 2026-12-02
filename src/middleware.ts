@@ -7,9 +7,10 @@ import { NextResponse, type NextRequest } from "next/server";
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  if (pathname === "/es" || pathname.startsWith("/es/")) {
+  // Solo la página: los archivos generados (/es/opengraph-image…) se sirven tal cual.
+  if (pathname === "/es" || pathname === "/es/") {
     const url = req.nextUrl.clone();
-    url.pathname = pathname.replace(/^\/es/, "") || "/";
+    url.pathname = "/";
     return NextResponse.redirect(url, 308);
   }
 
@@ -23,5 +24,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/es", "/es/:path*"],
+  matcher: ["/", "/es", "/es/"],
 };
