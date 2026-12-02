@@ -35,6 +35,30 @@ export function About({ c }: { c: Content }) {
           </Reveal>
         </div>
 
+        {/* Resultados medibles (datos verificados de cada proyecto) */}
+        <div className="mt-20 sm:mt-24">
+          <Reveal>
+            <h3 className="text-sm font-medium text-muted">{a.statsTitle}</h3>
+          </Reveal>
+          <dl className="mt-5 grid overflow-hidden rounded-2xl border border-line sm:grid-cols-2 lg:grid-cols-4">
+            {a.stats.map((st, i) => (
+              <Reveal
+                key={st.label}
+                delay={0.06 * i}
+                className={`flex flex-col gap-2 border-line p-6 sm:p-7 ${i > 0 ? "border-t sm:border-t-0" : ""} ${
+                  i % 2 === 1 ? "sm:border-l" : ""
+                } ${i >= 2 ? "sm:border-t lg:border-t-0" : ""} ${i > 0 ? "lg:border-l" : ""}`}
+              >
+                <dt className="order-2 text-[15px] leading-snug text-ink-soft">{st.label}</dt>
+                <dd className="order-1 font-display text-[clamp(2rem,3.4vw,2.75rem)] font-bold leading-none tracking-[-0.04em] text-ink">
+                  {st.value}
+                </dd>
+                <dd className="order-3 mt-auto pt-2 text-xs font-medium text-accent">{st.source}</dd>
+              </Reveal>
+            ))}
+          </dl>
+        </div>
+
         {/* Áreas de especialidad por nivel de profundidad */}
         <div className="mt-24 sm:mt-32">
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
@@ -56,7 +80,7 @@ export function About({ c }: { c: Content }) {
                   <h4 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-ink">{tier.name}</h4>
                   <p className="mt-1.5 max-w-[26ch] text-sm leading-relaxed text-muted">{tier.hint}</p>
                 </Reveal>
-                <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-3">
+                <ul className={`grid gap-4 sm:grid-cols-2 lg:col-span-9 ${tier.areas.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
                   {tier.areas.map((area, i) => (
                     <Reveal
                       as="li"

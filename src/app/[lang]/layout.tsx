@@ -5,6 +5,7 @@ import "../globals.css";
 import { isLang, locales, ogLocale, pathFor, type Lang } from "@/i18n";
 import { certifications, getContent, profile, projectBase } from "@/content";
 import { Providers } from "@/components/Providers";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "optional" });
 const interTight = Inter_Tight({
@@ -156,6 +157,7 @@ export default async function LangLayout({
           {c.ui.skip}
         </a>
         <Providers>{children}</Providers>
+        <Analytics />
       </body>
     </html>
   );

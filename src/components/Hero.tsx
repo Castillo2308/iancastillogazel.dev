@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { type MotionValue, motion, useScroll, useTransform } from "motion/react";
 import { useReducedMotionSafe } from "./Reveal";
-import { ArrowDown, ArrowRight, Mail } from "lucide-react";
+import { ArrowDown, ArrowRight, Download } from "lucide-react";
+import { TrackedLink } from "./TrackedLink";
 import { useRef } from "react";
 import { profile, type Content } from "@/content";
 import { BrandIcon } from "./icons";
@@ -28,7 +29,7 @@ const jumps = [
   { n: "03", id: "contact" },
 ] as const;
 
-export type HeroContent = Pick<Content, "hero" | "specialties" | "nav" | "ui">;
+export type HeroContent = Pick<Content, "hero" | "specialties" | "nav" | "ui" | "lang">;
 
 export function Hero({ c }: { c: HeroContent }) {
   const ref = useRef<HTMLElement>(null);
@@ -105,14 +106,17 @@ export function Hero({ c }: { c: HeroContent }) {
               {c.hero.ctaProjects}
               <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
             </a>
-            <a
-              href="#contact"
-              onClick={(e) => go(e, "contact")}
+            <TrackedLink
+              event="cv_download"
+              data={{ lang: c.lang, from: "hero" }}
+              href={profile.cv[c.lang]}
+              download
               className="press inline-flex h-12 items-center gap-2.5 rounded-full border border-line-strong px-6 text-[15px] font-medium text-ink transition-colors duration-200 hover:border-ink/40 hover:bg-ink/[0.04] sm:h-[52px] sm:px-7"
             >
-              <Mail className="size-[18px]" aria-hidden />
-              {c.hero.ctaContact}
-            </a>
+              <Download className="size-[18px]" aria-hidden />
+              {c.hero.ctaCv}
+              <span className="sr-only"> (PDF)</span>
+            </TrackedLink>
           </div>
 
           <ul

@@ -20,7 +20,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     <>
       <Navbar c={{ lang: c.lang, role: c.role, nav: c.nav, ui: c.ui }} />
       <main id="content">
-        <Hero c={{ hero: c.hero, specialties: c.specialties, nav: c.nav, ui: c.ui }} />
+        <Hero c={{ hero: c.hero, specialties: c.specialties, nav: c.nav, ui: c.ui, lang: c.lang }} />
         <About c={c} />
         <Projects c={c} />
         <Experience c={c} />

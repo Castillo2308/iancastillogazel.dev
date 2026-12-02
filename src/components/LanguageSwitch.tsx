@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useState, useTransition } from "react";
+import { track } from "@vercel/analytics";
 import { locales, pathFor, type Lang } from "@/i18n";
 
 /**
@@ -39,6 +40,7 @@ export function LanguageSwitch({ lang, label, hint }: { lang: Lang; label: strin
   function choose(next: Lang) {
     if (next === current) return;
     setCurrent(next);
+    track("language_switch", { to: next });
     // Recuerda la sección visible para restaurarla en el otro idioma.
     const ids = ["home", "about", "projects", "experience", "skills", "contact"];
     const visible = ids

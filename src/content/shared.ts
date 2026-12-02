@@ -17,6 +17,10 @@ export const profile = {
   /** URL pública para SEO. Define NEXT_PUBLIC_SITE_URL al tener dominio propio. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? vercelUrl ?? "http://localhost:3000").replace(/\/$/, ""),
   portrait: "/images/ian-castillo-gazel-desarrollador-full-stack.webp",
+  cv: {
+    es: "/cv/Ian-Castillo-Gazel-CV-ES.pdf",
+    en: "/cv/Ian-Castillo-Gazel-CV-EN.pdf",
+  },
 } as const;
 
 /** Identificadores de sección (iguales en ambos idiomas para que los enlaces funcionen siempre). */

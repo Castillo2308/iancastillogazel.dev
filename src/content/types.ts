@@ -52,6 +52,7 @@ export type Content = {
     intro: string;
     ctaProjects: string;
     ctaContact: string;
+    ctaCv: string;
     stackLabel: string;
     portraitAlt: string;
   };
@@ -60,6 +61,8 @@ export type Content = {
     title: string;
     paragraphs: string[];
     facts: { label: string; value: string; note?: string }[];
+    statsTitle: string;
+    stats: { value: string; label: string; source: string }[];
   };
   expertise: {
     title: string;
@@ -78,9 +81,27 @@ export type Content = {
     demo: string;
     repo: string;
     techLabel: string;
+    caseOpen: string;
+    caseClose: string;
+    caseLabels: { challenge: string; role: string; decisions: string; results: string; gallery: string; architecture: string };
     items: Record<
       ProjectSlug,
-      { client?: string; category: string; description: string; highlights: string[]; imageAlt: string; note?: string }
+      {
+        client?: string;
+        category: string;
+        description: string;
+        highlights: string[];
+        imageAlt: string;
+        note?: string;
+        caseStudy: {
+          challenge: string;
+          role: string;
+          decisions: string[];
+          results: string[];
+          gallery?: { src: string; alt: string; kind: "wide" | "phone" }[];
+          architecture?: { client: string; api: string; services: string[]; caption: string };
+        };
+      }
     >;
   };
   experience: {
@@ -104,6 +125,9 @@ export type Content = {
   };
   contact: {
     label: string;
+    availability: string;
+    cvTitle: string;
+    cvText: string;
     title: string;
     intro: string;
     emailLabel: string;

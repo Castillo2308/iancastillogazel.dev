@@ -22,7 +22,7 @@ export const es: Content = {
     ],
   },
   role: "Desarrollador Full Stack",
-  specialties: ["Ciberseguridad", "Bases de datos", "IT", "Inteligencia artificial"],
+  specialties: ["IA aplicada", "Automatización", "Backend", "Bases de datos", "Ciberseguridad"],
   nav: {
     home: "Inicio",
     about: "Sobre mí",
@@ -54,9 +54,10 @@ export const es: Content = {
     roleSuffix: "Full Stack",
     tagline: ["Construyo experiencias digitales que generan ", "impacto", "."],
     intro:
-      "Desarrollo sitios, aplicaciones y automatizaciones de principio a fin con React, Next.js, PHP y Python, integrando inteligencia artificial y con la seguridad presente desde el primer día.",
+      "Desarrollo aplicaciones y sitios web completos, con inteligencia artificial aplicada y la seguridad pensada desde el diseño.",
     ctaProjects: "Ver proyectos",
     ctaContact: "Contáctame",
+    ctaCv: "Descargar CV",
     stackLabel: "Tecnologías principales",
     portraitAlt:
       "Ian Castillo Gazel, desarrollador full stack, en un retrato en blanco y negro sonriendo y mirando hacia arriba",
@@ -75,80 +76,93 @@ export const es: Content = {
       { label: "Formación", value: "Técnico medio en Desarrollo web" },
       { label: "Próximo paso", value: "Ing. en Sistemas de Computación", note: "Universidad Fidélitas · 2027" },
     ],
+    statsTitle: "Resultados medibles",
+    stats: [
+      { value: "119", label: "páginas rediseñadas sin cambiar un solo texto", source: "EcoTransCR" },
+      { value: "95–98", label: "en PageSpeed móvil en las landing pages de campañas", source: "Cucumelo Films" },
+      { value: "72 → 93", label: "mejora de PageSpeed móvil en la página de inicio", source: "Kuna Yala Adventures" },
+      { value: "10", label: "certificaciones en redes, Python, nube e IA", source: "Cisco · IBM" },
+    ],
   },
   expertise: {
     title: "Áreas de especialidad",
-    intro: "Organizadas según la profundidad con la que trabajo cada una.",
+    intro: "Soy desarrollador full stack, con especialización en IA, backend, datos y seguridad.",
     tiers: [
       {
-        name: "Especialización",
-        hint: "Lo que hago a diario en proyectos reales",
+        name: "Identidad principal",
+        hint: "Desarrollo full stack de aplicaciones y sitios web",
         areas: [
           {
-            title: "Desarrollo web full stack",
-            text: "Frontend y backend completos con JavaScript y TypeScript, React y Next.js, APIs en Node.js, PHP y Python.",
+            title: "Desarrollo full stack",
+            text: "Frontend y backend completos con JavaScript y TypeScript, React y Next.js, y APIs en Node.js, PHP y Python.",
             tags: ["Frontend", "Backend", "React", "Next.js", "TypeScript"],
             glyph: "layers",
           },
           {
-            title: "WordPress y sitios a medida",
-            text: "Temas y funciones en PHP, maquetación con constructores de páginas y sitios bilingües listos para que el cliente los edite.",
+            title: "Sitios web a medida",
+            text: "WordPress con temas y funciones en PHP, constructores de páginas y sitios bilingües que el cliente puede seguir editando.",
             tags: ["WordPress", "PHP", "SiteOrigin", "Bilingüe"],
             glyph: "code",
           },
           {
-            title: "IA aplicada y automatización",
-            text: "Integración de modelos LLM, desarrollo de agentes de IA y automatización de procesos y flujos de trabajo con APIs.",
-            tags: ["LLM", "Agentes de IA", "Workflows", "APIs"],
-            glyph: "bot",
+            title: "Integración de sistemas",
+            text: "Conexión de aplicaciones con APIs y servicios externos: mapas, almacenamiento, correo, pagos y modelos de IA.",
+            tags: ["APIs REST", "Servicios externos", "Integraciones"],
+            glyph: "api",
           },
         ],
       },
       {
-        name: "Conocimientos sólidos",
-        hint: "Formación certificada y uso constante",
+        name: "Especializaciones",
+        hint: "Áreas en las que profundizo y que aplico en proyectos",
         areas: [
           {
-            title: "Bases de datos",
-            text: "Modelado y consultas en SQL y NoSQL: MySQL, PostgreSQL, SQL Server, MongoDB y Supabase.",
-            tags: ["SQL", "NoSQL", "Supabase"],
+            title: "Inteligencia artificial aplicada",
+            text: "Integración de modelos LLM y servicios de visión en productos reales, como la moderación de contenido de Comet.",
+            tags: ["LLM", "Visión por computadora", "Prompting"],
+            glyph: "brain",
+          },
+          {
+            title: "Automatización con IA",
+            text: "Agentes de IA y flujos de trabajo que automatizan tareas repetitivas de desarrollo, contenido y operación.",
+            tags: ["Agentes de IA", "Workflows", "Automatización"],
+            glyph: "bot",
+          },
+          {
+            title: "Backend y bases de datos",
+            text: "APIs REST con autenticación y modelado de datos en PostgreSQL, MySQL, SQL Server, MongoDB y Supabase.",
+            tags: ["APIs", "SQL", "NoSQL", "Supabase"],
             glyph: "database",
           },
           {
             title: "Ciberseguridad",
-            text: "Autenticación, APIs reforzadas, revisión y endurecimiento de la seguridad de sitios en producción.",
+            text: "Autenticación JWT, rate limiting, cabeceras de seguridad y revisión y refuerzo de sitios en producción.",
             tags: ["Auth", "Hardening", "Seguridad web"],
             glyph: "shield",
-          },
-          {
-            title: "Redes, Linux e infraestructura",
-            text: "Fundamentos de redes con Cisco CCNA, administración de sistemas Linux y soporte de TI.",
-            tags: ["Cisco", "Linux", "TCP/IP", "IT"],
-            glyph: "network",
           },
         ],
       },
       {
-        name: "Áreas complementarias",
-        hint: "En crecimiento y aplicadas en proyectos concretos",
+        name: "Conocimientos complementarios",
+        hint: "Formación certificada y uso en proyectos concretos",
         areas: [
           {
-            title: "Cloud y DevOps",
-            text: "Despliegues en Vercel, control de versiones con Git, contenedores con Docker y fundamentos de cloud computing.",
-            tags: ["Cloud", "Vercel", "Docker", "Git"],
+            title: "Cloud, DevOps y Linux",
+            text: "Despliegues en Vercel, Git, Docker, fundamentos de cloud computing y administración de sistemas Linux.",
+            tags: ["Cloud", "Vercel", "Docker", "Linux"],
             glyph: "cloud",
           },
           {
-            title: "SEO y optimización web",
-            text: "Rendimiento, Core Web Vitals, datos estructurados y SEO on-page para que los sitios se encuentren y carguen rápido.",
-            tags: ["SEO", "Rendimiento", "Core Web Vitals"],
-            glyph: "search",
+            title: "Redes e infraestructura",
+            text: "Fundamentos de redes con Cisco CCNA: enrutamiento, switching, redes inalámbricas y soporte de TI.",
+            tags: ["Cisco", "TCP/IP", "IT"],
+            glyph: "network",
           },
           {
-            title: "E-commerce y marketing digital",
-            text: "Tiendas en línea y dropshipping, y automatización de tareas de marketing digital.",
-            tags: ["E-commerce", "Dropshipping", "Marketing"],
-            glyph: "cart",
+            title: "SEO, e-commerce y marketing",
+            text: "Rendimiento y SEO técnico, tiendas en línea y dropshipping, y automatización de marketing digital.",
+            tags: ["SEO", "E-commerce", "Marketing"],
+            glyph: "search",
           },
         ],
       },
@@ -162,6 +176,16 @@ export const es: Content = {
     demo: "Ver demo",
     repo: "Código",
     techLabel: "Tecnologías utilizadas",
+    caseOpen: "Ver caso de estudio",
+    caseClose: "Ocultar caso de estudio",
+    caseLabels: {
+      challenge: "El reto",
+      role: "Mi papel",
+      decisions: "Decisiones técnicas",
+      results: "Resultados",
+      gallery: "Pantallas de la aplicación",
+      architecture: "Arquitectura",
+    },
     items: {
       ecotranscr: {
         client: "Ecotrans Costa Rica",
@@ -175,6 +199,21 @@ export const es: Content = {
         ],
         imageAlt: "Portada de EcoTransCR con el titular de traslados del aeropuerto de Liberia y el panel de cotización",
         note: "Publicado en el servidor de pruebas de la agencia",
+        caseStudy: {
+          challenge:
+            "Renovar por completo el diseño de un sitio WordPress de 119 páginas con una condición del cliente: no cambiar ningún texto y que su equipo pudiera seguir editando cada página.",
+          role: "Diseño y desarrollo del rediseño, desde el prototipo hasta su aplicación en WordPress.",
+          decisions: [
+            "Prototipo en React, Vite y Tailwind para validar el diseño con el cliente en varias rondas antes de tocar el sitio.",
+            "En lugar de reconstruir las páginas, envolví el contenido original con un encabezado, un pie y estilos propios, para que los textos y la edición quedaran intactos.",
+            "Panel de cotización que arma el mensaje del formulario existente con destino, fecha y pasajeros.",
+          ],
+          results: [
+            "119 páginas con el nuevo diseño sin modificar un solo texto.",
+            "Las páginas siguen editándose desde SiteOrigin, sin código.",
+            "Versiones en inglés y español.",
+          ],
+        },
       },
       "tours-panama": {
         client: "Kuna Yates",
@@ -188,6 +227,20 @@ export const es: Content = {
         ],
         imageAlt: "Portada de Kuna Yates con el titular «El mar, a tu manera» sobre una vista aérea de veleros en San Blas",
         note: "Sitio en desarrollo, publicado en el servidor de pruebas",
+        caseStudy: {
+          challenge:
+            "Presentar experiencias privadas en yate a San Blas y ayudar al visitante a imaginar su viaje antes de escribir por WhatsApp.",
+          role: "Diseño y desarrollo de la página de inicio y su integración en el tema WordPress de la agencia.",
+          decisions: [
+            "Planificador «Arma tu ruta» en JavaScript con un mapa SVG de islas: calcula millas, tiempo y precio estimado y redacta el mensaje de WhatsApp con la ruta.",
+            "El planificador lee el idioma de la página, así un solo script sirve para la versión en español y la versión en inglés.",
+            "Encabezado y pie integrados en el tema en PHP, y secciones en el Page Builder clásico para que el cliente las edite.",
+          ],
+          results: [
+            "Página de inicio bilingüe con 10 secciones editables desde el Page Builder.",
+            "Lista para producción en cuanto el cliente entregue precios, flota y datos de contacto reales.",
+          ],
+        },
       },
       comet: {
         client: "Con la Municipalidad de Alajuelita",
@@ -202,6 +255,34 @@ export const es: Content = {
         imageAlt:
           "Dos pantallas de la app Comet sobre una foto aérea de Alajuelita: el inicio del vecino con reportes y noticias, y el mapa con los buses en servicio",
         note: "La demo abre en la pantalla de inicio de sesión",
+        caseStudy: {
+          challenge:
+            "Dar a los vecinos de Alajuelita un canal para reportar incidentes y mantenerse informados, y al municipio un panel para coordinar la respuesta.",
+          role: "Desarrollo full stack dentro de un equipo, en colaboración con la Municipalidad de Alajuelita.",
+          decisions: [
+            "PWA con React y Vite: se instala como app, funciona sin conexión y muestra mapas en tiempo real.",
+            "API REST en Express organizada por módulos: usuarios, reportes, eventos, noticias, buses, foro, quejas y seguridad.",
+            "Autenticación con JWT, rate limiting, CORS configurado y cabeceras de seguridad con Helmet.",
+            "PostgreSQL en Neon con creación automática del esquema al iniciar el servidor.",
+            "Las imágenes de los reportes pasan por Google Cloud Vision antes de publicarse, y los archivos se guardan en Google Drive.",
+          ],
+          results: [
+            "Plataforma desplegada en Vercel con una demo pública.",
+            "Ocho módulos de API detrás de un único panel de administración municipal.",
+          ],
+          gallery: [
+            { src: "/projects/comet-panel-administracion.webp", alt: "Panel de administración de Comet con totales de reportes, usuarios, eventos y reportes pendientes", kind: "wide" },
+            { src: "/projects/comet-inicio-vecino.webp", alt: "Inicio del vecino en Comet con sus reportes y las noticias importantes", kind: "phone" },
+            { src: "/projects/comet-mapa-buses.webp", alt: "Mapa de Comet con la ubicación de un bus y la lista de buses en servicio", kind: "phone" },
+            { src: "/projects/comet-asistente.webp", alt: "Asistente de Comet respondiendo preguntas de los vecinos sobre el cantón", kind: "phone" },
+          ],
+          architecture: {
+            client: "PWA · React + Vite",
+            api: "API REST · Express + JWT",
+            services: ["PostgreSQL (Neon)", "Google Cloud Vision", "Google Drive", "Mapas"],
+            caption: "El cliente habla solo con la API; la API valida, modera y persiste.",
+          },
+        },
       },
       "cucumelo-films": {
         client: "Cucumelo Films",
@@ -214,6 +295,21 @@ export const es: Content = {
           "Plantillas y funciones del tema en PHP sobre MySQL, y refuerzo de la seguridad del sitio",
         ],
         imageAlt: "Portada de Cucumelo Films con un proyecto destacado en el slider a pantalla completa",
+        caseStudy: {
+          challenge:
+            "Renovar el sitio de una productora con mucho video y mejorar su velocidad y SEO, con un requisito: los videos de fondo debían reproducirse solos en todos los dispositivos.",
+          role: "Rediseño visual, capa de rendimiento en el tema y landing pages para campañas de Google Ads.",
+          decisions: [
+            "Una capa en functions.php reescribe el HTML: difiere jQuery y reCAPTCHA, carga los videos de los proyectos solo al hacer clic y sirve imágenes WebP.",
+            "Corregí el salto de diseño (CLS) que provocaban las filas a ancho completo del constructor de páginas.",
+            "Landing pages de Reels y corrección de color en español e inglés, con preguntas frecuentes en datos estructurados y un portafolio de 30 reels que solo carga YouTube al hacer clic.",
+          ],
+          results: [
+            "Landing pages con 95–98 en PageSpeed móvil y 100 en escritorio.",
+            "La categoría de publicidad del portafolio pasó de 87 a 95 en PageSpeed móvil.",
+            "SEO, accesibilidad y buenas prácticas en 100 en las landing pages.",
+          ],
+        },
       },
     },
   },
@@ -374,6 +470,9 @@ export const es: Content = {
   },
   contact: {
     label: "Contacto",
+    availability: "Disponible para proyectos freelance y oportunidades laborales.",
+    cvTitle: "Currículum",
+    cvText: "Descarga mi CV en PDF, en español o en inglés.",
     title: "Construyamos algo increíble juntos.",
     intro: "Cuéntame sobre tu proyecto, la vacante o tu idea. Respondo todos los mensajes, en español o en inglés.",
     emailLabel: "Correo",

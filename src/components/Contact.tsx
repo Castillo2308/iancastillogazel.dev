@@ -1,7 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Check, CircleAlert, Copy, Loader2, Mail, Send } from "lucide-react";
+import { ArrowUpRight, Check, CircleAlert, Copy, Download, FileText, Loader2, Mail, Send } from "lucide-react";
+import { track } from "@vercel/analytics";
+import { TrackedLink } from "./TrackedLink";
 import { useState } from "react";
 import { profile, type Content } from "@/content";
 import { BrandIcon, LinkedInIcon } from "./icons";
@@ -76,6 +78,7 @@ export function Contact({ c }: { c: ContactContent }) {
       });
       const j = (await res.json().catch(() => ({}))) as { success?: string | boolean };
       if (res.ok && String(j.success) === "true") {
+        track("contact_submit", { lang: c.lang });
         setStatus("sent");
         form.reset();
         return;
@@ -117,6 +120,10 @@ export function Contact({ c }: { c: ContactContent }) {
           />
           <Reveal delay={0.15}>
             <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-muted">{t.intro}</p>
+            <p className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-ok/30 bg-ok/[0.07] px-3.5 py-1.5 text-sm font-medium text-ok">
+              <span className="size-2 rounded-full bg-ok" aria-hidden />
+              {t.availability}
+            </p>
           </Reveal>
 
           <Reveal delay={0.2} className="mt-10 border-t border-line">
@@ -164,6 +171,38 @@ export function Contact({ c }: { c: ContactContent }) {
                 <span className="sr-only">({c.ui.newTab})</span>
               </a>
             ))}
+            <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-line bg-surface/50 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-4">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-bg text-accent">
+                  <FileText className="size-5" aria-hidden />
+                </span>
+                <div>
+                  <p className="font-medium text-ink">{t.cvTitle}</p>
+                  <p className="text-sm text-muted">{t.cvText}</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                {(c.lang === "es" ? (["es", "en"] as const) : (["en", "es"] as const)).map((l, i) => (
+                  <TrackedLink
+                    key={l}
+                    event="cv_download"
+                    data={{ lang: l, from: "contact" }}
+                    href={profile.cv[l]}
+                    download
+                    hrefLang={l}
+                    className={`press inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors ${
+                      i === 0
+                        ? "bg-accent-bright text-accent-ink hover:bg-[#5ccbfa]"
+                        : "border border-line-strong text-ink hover:bg-ink/[0.04]"
+                    }`}
+                  >
+                    <Download className="size-4" aria-hidden />
+                    {l.toUpperCase()}
+                    <span className="sr-only"> (PDF)</span>
+                  </TrackedLink>
+                ))}
+              </div>
+            </div>
           </Reveal>
         </div>
 

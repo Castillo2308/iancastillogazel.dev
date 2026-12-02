@@ -3,6 +3,8 @@ import { projectBase, type Content } from "@/content";
 import { BrandIcon } from "./icons";
 import { Reveal, SectionHeading } from "./Reveal";
 import { ProjectVisual } from "./ProjectVisual";
+import { CaseStudy } from "./CaseStudy";
+import { TrackedLink } from "./TrackedLink";
 
 type Base = (typeof projectBase)[number];
 
@@ -32,7 +34,8 @@ function ProjectRow({ base: p, index, c }: { base: Base; index: number; c: Conte
   const label = github ? c.projects.demo : c.projects.view;
 
   return (
-    <li className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-14">
+    <li>
+      <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-14">
       <div className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
         <ProjectVisual name={p.name} url={p.url} image={p.image} alt={t.imageAlt} cta={label} newTab={c.ui.newTab} />
       </div>
@@ -67,7 +70,9 @@ function ProjectRow({ base: p, index, c }: { base: Base; index: number; c: Conte
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
+            <TrackedLink
+              event="project_visit"
+              data={{ project: p.slug }}
               href={p.url}
               target="_blank"
               rel="noopener noreferrer"
@@ -82,9 +87,11 @@ function ProjectRow({ base: p, index, c }: { base: Base; index: number; c: Conte
                 aria-hidden
                 className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               />
-            </a>
+            </TrackedLink>
             {github && (
-              <a
+              <TrackedLink
+                event="project_code"
+                data={{ project: p.slug }}
                 href={github}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -96,12 +103,20 @@ function ProjectRow({ base: p, index, c }: { base: Base; index: number; c: Conte
                   {" "}
                   · GitHub {p.name} ({c.ui.newTab})
                 </span>
-              </a>
+              </TrackedLink>
             )}
           </div>
           {t.note && <p className="mt-4 text-[13px] text-muted">{t.note}</p>}
         </Reveal>
       </div>
+      </div>
+      <CaseStudy
+        slug={p.slug}
+        study={t.caseStudy}
+        labels={c.projects.caseLabels}
+        open={c.projects.caseOpen}
+        close={c.projects.caseClose}
+      />
     </li>
   );
 }
