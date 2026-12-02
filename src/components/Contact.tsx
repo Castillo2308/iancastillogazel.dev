@@ -120,8 +120,8 @@ export function Contact({ c }: { c: ContactContent }) {
           />
           <Reveal delay={0.15}>
             <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-muted">{t.intro}</p>
-            <p className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-ok/30 bg-ok/[0.07] px-3.5 py-1.5 text-sm font-medium text-ok">
-              <span className="size-2 rounded-full bg-ok" aria-hidden />
+            <p className="mt-5 flex max-w-[52ch] items-start gap-2.5 rounded-xl border border-ok/30 bg-ok/[0.07] px-4 py-2.5 text-sm font-medium leading-relaxed text-ok">
+              <span className="mt-[0.45em] size-2 shrink-0 rounded-full bg-ok" aria-hidden />
               {t.availability}
             </p>
           </Reveal>

@@ -497,7 +497,7 @@ export const es: Content = {
   },
   contact: {
     label: "Contacto",
-    availability: "Disponible para proyectos freelance y oportunidades laborales.",
+    availability: "Abierto a oportunidades como desarrollador junior, proyectos freelance y roles en ciberseguridad e inteligencia artificial.",
     cvTitle: "Currículum",
     cvText: "Descarga mi CV en PDF, en español o en inglés.",
     title: "Construyamos algo increíble juntos.",
