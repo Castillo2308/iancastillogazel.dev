@@ -80,7 +80,7 @@ export const en: Content = {
       { value: "119", label: "pages redesigned without changing a single line of copy", source: "EcoTransCR" },
       { value: "95–98", label: "mobile PageSpeed on the campaign landing pages", source: "Cucumelo Films" },
       { value: "72 → 93", label: "mobile PageSpeed improvement on the home page", source: "Kuna Yala Adventures" },
-      { value: "10", label: "certifications in networking, Python, cloud and AI", source: "Cisco · IBM" },
+      { value: "11", label: "certifications in networking, Python, cloud and AI", source: "Cisco · IBM" },
     ],
   },
   expertise: {
@@ -322,7 +322,7 @@ export const en: Content = {
         role: "Web Developer",
         org: "Cucumelo Films",
         kind: "Internship",
-        period: "Oct 2026 – present",
+        period: "Oct – Nov 2026",
         summary: "Frontend, backend and security on WordPress websites.",
         points: [
           "Complete visual redesign of the Cucumelo Films website.",
@@ -348,7 +348,7 @@ export const en: Content = {
         points: [
           "MercadoLibre Clone (Apr – Aug 2026): marketplace with Next.js, TypeScript, PostgreSQL and Prisma, JWT authentication and deployment on Vercel.",
           "DineMaster (Oct – Dec 2025): restaurant management with reservations, kitchen orders, point of sale and five user roles; FastAPI, PostgreSQL and React.",
-          "Comet (Mar – Nov 2025): civic safety platform with the Municipality of Alajuelita.",
+          "Comet (Feb – Nov 2025, Expotec 2025): civic safety platform with the Municipality of Alajuelita.",
         ],
         tags: ["Next.js", "React", "FastAPI", "Node.js", "PostgreSQL", "Prisma"],
       },

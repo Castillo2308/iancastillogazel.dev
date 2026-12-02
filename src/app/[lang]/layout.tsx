@@ -71,7 +71,6 @@ function jsonLd(lang: Lang) {
   const c = getContent(lang);
   const pageUrl = `${profile.url}${lang === "es" ? "" : "/en"}`;
   const personId = `${profile.url}/#ian-castillo-gazel`;
-  const job = c.experience.jobs[0];
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -87,7 +86,6 @@ function jsonLd(lang: Lang) {
         image: `${profile.url}${profile.portrait}`,
         email: `mailto:${profile.email}`,
         address: { "@type": "PostalAddress", addressLocality: "San José", addressCountry: "CR" },
-        worksFor: { "@type": "Organization", name: job.org, url: "https://cucumelofilms.com/" },
         alumniOf: { "@type": "EducationalOrganization", name: "CEDES Don Bosco" },
         knowsAbout: c.expertise.tiers.flatMap((t) => t.areas.map((a) => a.title)),
         knowsLanguage: [

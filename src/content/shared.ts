@@ -73,5 +73,6 @@ export const certifications: { name: string; issuer?: string; date?: { es: strin
   { name: "CCNA: Introduction to Networks", issuer: "Cisco", date: { es: "jul. 2025", en: "Jul 2025" } },
   { name: "IT Essentials", issuer: "Cisco", date: { es: "feb. 2025", en: "Feb 2025" } },
   { name: "Network Technician Career Path", issuer: "Cisco", date: { es: "nov. 2024", en: "Nov 2024" } },
-  { name: "Linux Essentials" },
+  { name: "Networking Essentials", issuer: "Cisco" },
+  { name: "Linux Essentials", issuer: "Cisco" },
 ];
