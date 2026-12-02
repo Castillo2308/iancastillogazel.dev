@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #ffffff;
+  --surface: #f1f5f9;
+  --surface-2: #e8eef5;
+  --ink: #0b1220;
+  --ink-soft: #334155;
+  --muted: #5b6b80;
+  --line: rgb(15 23 42 / 0.1);
+  --line-strong: rgb(15 23 42 / 0.18);
+  --accent: #026da8; /* #0284C7 deepened for AA contrast on white and #F1F5F9 */
+  --accent-bright: #38bdf8;
+  --accent-ink: #04111f; /* text on bright blue */
+  --ok: #16a34a;
+  --stage: #080d18; /* the portrait panel is always dark */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #080d18;
+  --surface: #111827;
+  --surface-2: #172033;
+  --ink: #f8fafc;
+  --ink-soft: #cbd5e1;
+  --muted: #8b9ab0;
+  --line: rgb(148 163 184 / 0.13);
+  --line-strong: rgb(148 163 184 / 0.24);
+  --accent: #38bdf8;
+  --accent-bright: #38bdf8;
+  --ok: #22c55e;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-ink: var(--accent-ink);
+  --color-ok: var(--ok);
+  --color-stage: var(--stage);
+  --color-blue-deep: #0284c7;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, sans-serif;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+::selection {
+  background: var(--accent-bright);
+  color: var(--accent-ink);
+}
+section[id] {
+  scroll-margin-top: 72px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Theme change: cross-fade colors only while switching (class set by ThemeToggle). */
+html.theme-switching,
+html.theme-switching * {
+  transition:
+    background-color 320ms ease,
+    border-color 320ms ease,
+    color 320ms ease,
+    fill 320ms ease !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------- Utilities ---------- */
+.container-x {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 40px;
+  }
+}
+@media (min-width: 1280px) {
+  .container-x {
+    padding-inline: 56px;
+  }
+}
+
+.press {
+  transition: transform 160ms var(--ease-out);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Section label: short blue rule + text */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+}
+.label::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* Underline that fades in on hover (text-decoration keeps contrast checks accurate) */
+.link-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: transparent;
+  transition:
+    text-decoration-color 220ms ease,
+    color 200ms ease;
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* Subtle grid texture for the hero */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 20%, transparent 75%);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-switching,
+  html.theme-switching * {
+    transition: none !important;
+  }
+}
+
+/* ---------- Portrait stage ---------- */
+/* Slanted edge echoes the diagonal light in the photograph. */
+.portrait-clip {
+  clip-path: polygon(0 9%, 100% 0, 100% 100%, 0 100%);
+}
+@media (min-width: 1024px) {
+  .portrait-clip {
+    clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+.portrait-img {
+  filter: contrast(1.03);
+}
+/* Dark: the stage melts into the page. Light: it reads as a dark panel. */
+[data-theme="dark"] .portrait-fade {
+  background:
+    linear-gradient(to bottom, var(--bg) 0%, transparent 14%),
+    linear-gradient(to top, var(--bg) 0%, transparent 20%);
+}
+@media (min-width: 1024px) {
+  [data-theme="dark"] .portrait-fade {
+    background:
+      linear-gradient(to right, var(--bg) 0%, transparent 28%),
+      linear-gradient(to top, var(--bg) 0%, transparent 18%);
+  }
+}
+[data-theme="light"] .portrait-fade {
+  background: linear-gradient(to top, rgb(8 13 24 / 0.55), transparent 22%);
+}
+
+/* ---------- Brand icons ---------- */
+/* Neutral at rest; each logo takes its official color when its own trigger is hovered. */
+.brand {
+  transition: color 220ms ease;
+}
+.brand-dual {
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.brand-trigger:focus-visible .brand {
+  color: var(--brand);
+}
+.brand-trigger:focus-visible .brand-dual {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .brand-trigger:hover .brand {
+    color: var(--brand);
+  }
+  .brand-trigger:hover .brand-dual {
+    opacity: 1;
+  }
+}
+
+/* Tooltip shown above a .brand-trigger */
+.tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  translate: -50% 4px;
+  scale: 0.96;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: 0 6px 20px -8px rgb(2 8 23 / 0.35);
+  transform-origin: bottom center;
+  transition:
+    opacity 160ms var(--ease-out),
+    translate 160ms var(--ease-out),
+    scale 160ms var(--ease-out);
+}
+.brand-trigger:focus-visible .tip {
+  opacity: 1;
+  translate: -50% 0;
+  scale: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .brand-trigger:hover .tip {
+    opacity: 1;
+    translate: -50% 0;
+    scale: 1;
+  }
+}
+
+/* ---------- Hero entrance (CSS so it runs before hydration: better LCP) ---------- */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes hero-line-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes hero-photo-in {
+  from {
+    clip-path: inset(0 0 38% 0);
+    opacity: 0.001;
+  }
+}
+.hero-in {
+  animation: hero-rise 700ms var(--ease-out) var(--d, 0s) both;
+}
+.hero-line {
+  animation: hero-line-up 900ms var(--ease-out) var(--d, 0s) both;
+}
+.hero-photo {
+  animation: hero-photo-in 1000ms var(--ease-in-out) 50ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .hero-line,
+  .hero-photo {
+    animation: none;
+  }
+}
+
+/* Las secciones reciben foco al navegar (para lectores de pantalla) sin mostrar contorno. */
+section[tabindex="-1"]:focus {
+  outline: none;
+}
